@@ -6,7 +6,7 @@ listed in the order in which an independent reader can reach them.
 | # | Claim | Status in this repository | How it was checked |
 |---|---|---|---|
 | 1 | The code executes end to end on a synthetic panel | **Reproduced** | `pytest tests` -> 11 passed; `run_experiment.py --smoke` -> 4 contexts, 18 methods, 504 group metrics |
-| 2 | The 83 reported inferential results follow from the published date-level metrics | **Reproduced** | `reproduce_inference.py --verify` -> PASS; zero family byte-identical to the archived file |
+| 2 | The 83 reported inferential results follow from the published date-level metrics | **Reproduced** | `reproduce_inference.py --verify` -> PASS; zero family byte-identical to the archived file. Byte identity is reference-platform-bound; other platforms pass `--verify-estimates` instead (see below) |
 | 3 | The manuscript figures follow from the published tables | **Partially reproduced** | `make_figures.py` regenerates all four; same content and near-identical pixel dimensions, not byte-identical |
 | 4 | The row-level results (548,010 predictions, 19,800 group metrics) follow from the price panel | **Not re-executed here** | The licensed panel is not redistributable; the archived outputs are published instead |
 | 5 | The original zero-test export can be regenerated | **Cannot be reproduced** | Documented provenance defect; superseded by the canonical family. See `../results/superseded/README.md` |
@@ -54,6 +54,8 @@ pytest tests -q
 python scripts/run_experiment.py --smoke --stage all
 
 # 2. recompute every reported interval and p-value from published metrics
+#    --verify            strict: byte-identical zero family (reference platform)
+#    --verify-estimates  portable: estimates exact, intervals/p-values in band
 python scripts/reproduce_inference.py --verify
 
 # 3. regenerate the four manuscript figures from published tables
@@ -108,6 +110,37 @@ meaningless. Counts are `archived` 64, `validated` 12, `superseded` 10,
 The manifest does not contain its own hash, and it must be regenerated after any
 change to a covered file; otherwise the verifier fails, which is the intended
 behaviour.
+
+## Why the byte-level inference check is platform-bound
+
+The canonical zero-family seed is derived from a label that includes a SHA-256
+fingerprint of the aggregated metric frame. The aggregation is a mean of five
+seed-level Rank IC values per group, and a mean of five floats is not bit-stable
+across summation implementations: on one machine, `pandas` groupby mean differs
+from `math.fsum` by up to 5.6e-17 and from `numpy.mean` by up to 1.1e-16.
+
+A single last-bit difference changes the fingerprint, which reseeds every cell,
+which produces a different but equally valid replicate stream. Consequences,
+measured:
+
+| Observation | Value |
+|---|---|
+| Same machine, three salted streams | point estimates bit-identical; max interval shift 3.32e-3; max BH p shift 9.52e-3; all 68 BH decisions unchanged |
+| Linux CI (run 49372267135), same pinned libraries | zero-family file hash `9198894b…` instead of the archived `7791b2f5…`; point estimates unchanged; visible interval shifts ≤ 7.5e-4 |
+
+So the byte-level reproduction holds on the reference platform and does not
+transfer bitwise. Two checks exist for this reason:
+
+- `--verify` is strict: byte-identical zero family plus 1e-10 agreement on every
+  field. It passes on the reference platform and is what the archived hash
+  claim refers to.
+- `--verify-estimates` is portable: point estimates and counts must agree to
+  1e-12, interval endpoints within 5e-3, p-values within 2e-2, and every BH
+  significance decision must be unchanged. The bands are about 1.5x and 2x the
+  maxima measured under salted streams. Continuous integration uses this mode.
+
+This is a property of the frozen seed schedule, not a defect introduced by the
+publication, and the schedule is not modified here.
 
 ## Full re-execution, if you hold the inputs
 

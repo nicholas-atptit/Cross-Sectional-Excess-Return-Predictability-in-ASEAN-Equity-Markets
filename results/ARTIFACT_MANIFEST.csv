@@ -9,7 +9,7 @@ EVD-06,results/evidence/primary_result_summary.json,a7e16949b1ebe8d5cafd540c93d1
 EVD-04,results/evidence/robustness_checks.csv,1ddffa2cabfda4b475ed7752572178433bf4519fd7f12f672b9e081f7f626fe6,421,audit,Table VII / H2 guards (one guard fails),archived,none
 SCR-03,scripts/make_figures.py,589520d586f2bac37409cbe962ef6a3982b37d251a575a4aa0ddc45da09aa94a,6510,code,Fig. 1 and supplementary figures,partially_reproduced,new in publication (adapted from the archived figure script)
 SCR-05,scripts/make_synthetic_sample.py,6ee785c2072446978e21e5bc6b3cebd8a9454855b6267f890234d9f456ef4ac3,1343,code,n/a (smoke test only),synthetic,new in publication
-SCR-02,scripts/reproduce_inference.py,d576eb989212b6fea069a324cac59102d3aa5a8ae92869947fab45dbd736ed71,18539,code,Sec III.C; Tables V-VI,reproduced,new in publication (consolidates the archived canonical scripts; implements their schedules exactly)
+SCR-02,scripts/reproduce_inference.py,8fe5f703aaba3bb8d9c55ece9495e5072e87b24c85d29874de0d1dc3dd702a98,22469,code,Sec III.C; Tables V-VI,reproduced,new in publication (consolidates the archived canonical scripts; implements their schedules exactly)
 SCR-01,scripts/run_experiment.py,9d1c7202fd74a186de2d4c2c98e954723f5365f884545527d54de317929f5d01,9547,code,Sec VI (reproduction entry point),validated,new in publication (replaces archive-local ad-hoc scripts)
 SCR-04,scripts/synthetic_panel.py,dcdc36a231c422189cde1fa5ee0fa8407d355dcec19197721504e5b82e77c714,2037,code,n/a (smoke test only),synthetic,new in publication
 SCR-06,scripts/verify_artifacts.py,bbad801c555304847a98e71a9cf6504467bf36e5d9ef492ce970047ea1c6e464,3644,code,n/a (artifact verification),validated,new in publication (v1.0.1); validates this manifest

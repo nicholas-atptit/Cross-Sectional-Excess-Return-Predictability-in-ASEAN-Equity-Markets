@@ -53,6 +53,13 @@ ZERO_REPLICATES = 20_000
 PAIRED_REPLICATES = 5_000
 BLOCK_LENGTH = 2
 FROZEN_ZERO_SHA256 = "7791b2f5f1a73536785b9f58fee276a5fe9a141318dc5453b90dc3a63c05e4f0"
+# Platform-tolerant bands, measured by rebuilding the zero family under three
+# independently salted seed streams on the reference machine: the maximum drift
+# across all 68 rows was 3.32e-3 for interval endpoints and 9.52e-3 for adjusted
+# p-values, with point estimates bit-identical and every BH decision unchanged.
+# The bands are roughly 1.5x and 2x those observed maxima.
+CI_BAND = 5e-3
+P_BAND = 2e-2
 
 
 def sha256(path: Path) -> str:
@@ -402,6 +409,62 @@ def compare(
     return problems
 
 
+def compare_platform_tolerant(
+    frozen: pd.DataFrame,
+    family: str,
+    frame: pd.DataFrame,
+    mapping: dict[str, dict[str, str]],
+    *,
+    ci_tolerance: float,
+    p_tolerance: float,
+) -> list[str]:
+    """Compare without assuming an identical bootstrap stream.
+
+    The zero-family seed is derived from a fingerprint of the aggregated metric
+    frame. Group means of five values are not bit-stable across summation
+    implementations, so a platform can produce a different fingerprint, hence a
+    different (equally valid) replicate stream. Point estimates and counts must
+    still match exactly; interval endpoints and p-values must stay inside a band
+    measured empirically by re-running with salted streams (see the module
+    docstring).
+    """
+    problems: list[str] = []
+    subset = frozen[frozen["family"].eq(family)].set_index("inference_id")
+    if len(subset) != len(frame):
+        problems.append(f"{family}: expected {len(subset)} rows, got {len(frame)}")
+    decisions: list[bool] = []
+    for row in frame.to_dict(orient="records"):
+        identifier = mapping[family]["id"](row)
+        if identifier not in subset.index:
+            problems.append(f"{family}: missing frozen row {identifier}")
+            continue
+        target = subset.loc[identifier]
+        for field, column in mapping[family]["fields"].items():
+            left = float(row[field])
+            right = float(target[column])
+            if field in ("macro_mean_rank_ic", "mean_difference"):
+                if abs(left - right) > 1e-12:
+                    problems.append(
+                        f"{family}: {identifier} {field} differs by {abs(left - right):.3e}; "
+                        "point estimates must agree to 1e-12"
+                    )
+                continue
+            tolerance = p_tolerance if "p_value" in field else ci_tolerance
+            if abs(left - right) > tolerance:
+                problems.append(
+                    f"{family}: {identifier} {field} differs by {abs(left - right):.3e} "
+                    f"(band {tolerance:.1e})"
+                )
+        if "adjusted_p_value_bh" in row and "bh_adjusted_p" in target:
+            decisions.append(
+                bool(row["adjusted_p_value_bh"] < 0.05)
+                == bool(target["bh_adjusted_p"] < 0.05)
+            )
+    if decisions and not all(decisions):
+        problems.append(f"{family}: BH significance decisions differ from the frozen record")
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -416,7 +479,14 @@ def main() -> int:
     parser.add_argument(
         "--verify",
         action="store_true",
-        help="compare against the frozen record and the archived zero-family hash",
+        help="strict comparison against the frozen record and the archived zero-family hash "
+        "(passes only on a platform that reproduces the archived byte stream)",
+    )
+    parser.add_argument(
+        "--verify-estimates",
+        action="store_true",
+        help="platform-tolerant comparison: estimates exact, intervals and p-values within a "
+        "measured Monte Carlo band; used by continuous integration",
     )
     args = parser.parse_args()
 
@@ -441,7 +511,7 @@ def main() -> int:
         payload["zero_matches_archive"] = payload["zero_sha256"] == FROZEN_ZERO_SHA256
 
     problems: list[str] = []
-    if args.verify:
+    if args.verify or args.verify_estimates:
         if args.output is None:
             temp = ROOT / "outputs" / "inference_reproduction"
             temp.mkdir(parents=True, exist_ok=True)
@@ -478,10 +548,27 @@ def main() -> int:
                 },
             },
         }
-        problems += compare(frozen, "zero_68", zero, mapping)
-        problems += compare(frozen, "paired_5_candidates", pair, mapping)
-        problems += compare(frozen, "paired_10_market_horizon", cell, mapping)
-        if not payload.get("zero_matches_archive"):
+        if args.verify_estimates:
+            payload["comparison"] = "platform_tolerant"
+            payload["tolerance"] = {"interval_endpoint": CI_BAND, "p_value": P_BAND}
+            for family, frame in (
+                ("zero_68", zero),
+                ("paired_5_candidates", pair),
+                ("paired_10_market_horizon", cell),
+            ):
+                problems += compare_platform_tolerant(
+                    frozen,
+                    family,
+                    frame,
+                    mapping,
+                    ci_tolerance=CI_BAND,
+                    p_tolerance=P_BAND,
+                )
+        else:
+            problems += compare(frozen, "zero_68", zero, mapping)
+            problems += compare(frozen, "paired_5_candidates", pair, mapping)
+            problems += compare(frozen, "paired_10_market_horizon", cell, mapping)
+        if args.verify and not payload.get("zero_matches_archive"):
             problems.append(
                 "zero family does not reproduce the archived SHA-256 "
                 f"{FROZEN_ZERO_SHA256}"

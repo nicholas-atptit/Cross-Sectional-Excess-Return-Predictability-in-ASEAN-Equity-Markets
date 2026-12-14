@@ -92,6 +92,14 @@ their adjusted p-values changed. No point estimate, estimand, or conclusion
 moved. `results/superseded/README.md` records the three hashes and the exact
 field changes.
 
+A second, smaller property of the same schedule: because the seed is derived
+from a fingerprint of the aggregated metric frame, and a mean of five floats is
+not bit-stable across summation implementations, the byte-identical
+reproduction holds on the reference platform but not across platforms. Point
+estimates, counts, and every BH significance decision are invariant; interval
+endpoints move by at most 3.3e-3 for a genuinely different replicate stream.
+`docs/REPRODUCIBILITY.md` gives the measurements and the two verification modes.
+
 ## 7. Limitations of this repository
 
 - The licensed price panel is not redistributed, so the row-level results cannot

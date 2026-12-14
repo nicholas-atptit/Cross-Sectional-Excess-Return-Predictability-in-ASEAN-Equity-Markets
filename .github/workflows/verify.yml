@@ -57,4 +57,4 @@ jobs:
 
       - name: Reproduce reported inference
         working-directory: checkout
-        run: python scripts/reproduce_inference.py --verify
+        run: python scripts/reproduce_inference.py --verify-estimates
