@@ -1,0 +1,16 @@
+Element,Locked specification,Realized sample or detail
+Target,Future stock adjusted-price return minus equal-weight future same-market return,"568,604 stock-target rows; 21,264 market-date-horizon groups"
+Ranking unit,Market × date × horizon,10–30 eligible stocks per group
+Horizons,20 and 40 local sessions,"28 and 16 unique evaluation dates per market, respectively"
+Outer validation,Four expanding purged folds; 126 raw test dates per fold,40 market-horizon-fold cells
+Seed design,"11, 23, 37, 53, and 71",200 market-horizon-fold-seed contexts
+Training eligibility,Maximum training group label-end date strictly earlier than test start,All 200 contexts passed
+Training sampling,"All five markets; every fifth eligible date; nominal 120,000-row cap","40,687–53,382 rows and 1,544–2,002 groups per context"
+Features,Nine adjusted-price-derived signals represented as centered within-group percentile ranks,"No volume, liquidity, fundamentals, standalone state, or contemporaneous foreign-market feature"
+Methods,"Nine baselines, five candidates, and four ensemble ablations",All 18 methods present in every context
+Primary metric,Market-date-horizon Spearman Rank IC,Constant score or target groups return zero by implementation
+Secondary metrics,"NDCG@20, top-quintile precision, top-minus-bottom excess-return diagnostic, positive-IC rate",Computed at market-date-horizon level
+Macro weighting,"Equal mean within each market, then equal mean across five markets","1,100 seed-specific group metrics per method"
+Paired macro inference,"Seed mean; horizon-aware circular moving-block bootstrap; block length 2; 5,000 replicates",220 unique observations; BH over five candidate comparisons
+Paired cell inference,Same bootstrap within each selected-pair market-horizon cell,28 or 16 observations; BH over ten cells
+Zero inference,"Seed mean for aggregate candidate tests; deterministic baseline collapsed; 20,000 replicates",BH over 68 reported tests

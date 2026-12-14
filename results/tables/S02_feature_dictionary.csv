@@ -1,0 +1,10 @@
+Feature,Implementation,Class
+momentum_20,20-session adjusted-price percentage change,stock-level
+momentum_60,60-session adjusted-price percentage change,stock-level
+momentum_120,120-session adjusted-price percentage change,stock-level
+reversal_5,Negative five-session adjusted-price percentage change,stock-level
+historical_mean_excess_return_252,252-row rolling mean daily stock return minus same-market equal-weight daily return; minimum 60 observations,market-relative stock-level
+volatility_20,Rolling sample standard deviation of daily return over 20 rows; minimum 10,stock-level
+volatility_60,Rolling sample standard deviation of daily return over 60 rows; minimum 30,stock-level
+beta_60,Rolling covariance of stock and equal-weight market daily returns divided by rolling market-return variance; minimum 30,market-relative stock-level
+residual_momentum_60,60-session momentum minus beta_60 × market_momentum_60,market-relative stock-level

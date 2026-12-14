@@ -1,0 +1,32 @@
+{
+  "status": "FROZEN",
+  "row_count": 83,
+  "family_counts": {
+    "paired_10_market_horizon": 10,
+    "paired_5_candidates": 5,
+    "zero_68": 68
+  },
+  "canonical_csv_sha256": "d3556101e70a19bc924005ee32e68bd0486934215eb81f53486944bf21407a3c",
+  "canonical_zero_csv_sha256": "7791b2f5f1a73536785b9f58fee276a5fe9a141318dc5453b90dc3a63c05e4f0",
+  "zero_run_sha256": [
+    "7791b2f5f1a73536785b9f58fee276a5fe9a141318dc5453b90dc3a63c05e4f0",
+    "7791b2f5f1a73536785b9f58fee276a5fe9a141318dc5453b90dc3a63c05e4f0",
+    "7791b2f5f1a73536785b9f58fee276a5fe9a141318dc5453b90dc3a63c05e4f0"
+  ],
+  "zero_runs_equal": true,
+  "source_group_metrics_sha256": "b2d69398f640b651a668547a99121adbf1da15f042bfd6c5921f9b8e73cff9d2",
+  "input_prediction_sha256": "8b368be68a8a11657f60326386a1aa3aba859665119cf8e04c00d0723c4f445c",
+  "code_sha256": {
+    "zero_68": "f232ef93f32c7fb3d711760c2dbdc249132703582ae9495819758010ef242d1f",
+    "paired_5_candidates": "656828474e72765bd3d04ef4d1ff49b06986ccc9b0a6fa9cd9001798e6b32b8b",
+    "paired_10_market_horizon": "96a2303c6ca271db13c6ce89c14d071d235cd15bc9e0fc1e466af137c0041d34"
+  },
+  "environment_sha256": "47f921dce5d2f9473bcd525c581424ca12db3f22ddccef17ea5ad3e13ca6ece2",
+  "bootstrap": {
+    "zero_seed": 20260730,
+    "zero_replicates": 20000,
+    "paired_replicates": 5000,
+    "block_length": 2,
+    "zero_seed_derivation": "BASE_SEED + first four SHA256 bytes of method|scope_type|scope_value|frame_fingerprint|market_index|cell_index modulo 2^32-1"
+  }
+}

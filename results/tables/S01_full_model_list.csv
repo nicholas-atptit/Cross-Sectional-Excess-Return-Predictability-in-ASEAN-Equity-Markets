@@ -1,0 +1,19 @@
+Method,Role,Description,Fixed setting or note
+MOMENTUM,Baseline,Deterministic momentum rank,Uses implemented momentum ranks
+REVERSAL,Baseline,Deterministic reversal rank,Uses reversal_5 rank
+HISTORICAL_MEAN_EXCESS_RETURN,Baseline,Deterministic persistence rank,252-row rolling historical excess-return mean
+LOW_VOLATILITY,Baseline,Deterministic low-volatility rank,Negative volatility_60 rank
+BETA,Baseline,Deterministic beta rank,beta_60 rank
+RESIDUAL_MOMENTUM,Baseline,Deterministic residual-momentum rank,residual_momentum_60 rank
+LOCAL_RIDGE_RANKER,Baseline,Market-local ridge,alpha=10
+LOCAL_HIST_GB_RANK_REGRESSION,Baseline,Market-local histogram gradient boosting,60 iterations; lr=0.05; 15 leaves; min leaf=30; L2=2
+EQUAL_WEIGHT_LINEAR_SIGNAL,Baseline,Equal mean of seven centered ranked signals,No fitted weights
+POOLED_RIDGE_RANKER,Candidate,Pooled ridge with market interactions,alpha=10
+PAIRWISE_LOGISTIC_RANKER,Candidate,Pooled pairwise logistic ranking,"C=0.1; max 12 low/high pairs per group; max_iter=1,000"
+LGBM_LAMBDARANK,Candidate,Pooled LightGBM LambdaRank,80 trees; lr=0.05; 15 leaves; depth 4; min child 40; subsampling 0.8; L2=5
+POOLED_LGBM_RANK_REGRESSION,Candidate,Pooled LightGBM regression on within-group rank target,Same tree settings; regression_l2 objective
+SIMPLE_RANK_ENSEMBLE,Candidate,Equal mean of four component within-group percentile ranks,"Ridge, pairwise, LambdaRank, and LGBM regression"
+ENSEMBLE_NO_RIDGE,Ablation,Simple ensemble without ridge,Descriptive
+ENSEMBLE_NO_PAIRWISE,Ablation,Simple ensemble without pairwise logistic,Descriptive
+ENSEMBLE_NO_LAMBDARANK,Ablation,Simple ensemble without LambdaRank,Descriptive
+ENSEMBLE_NO_LGBM_REGRESSION,Ablation,Simple ensemble without pooled LGBM regression,Descriptive

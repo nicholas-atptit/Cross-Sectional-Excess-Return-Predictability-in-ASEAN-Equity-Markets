@@ -1,0 +1,27 @@
+Panel,Method,Scope,Observations,Mean Rank IC,95% CI,BH-adjusted p-value,Positive-date rate,Passed
+A. Locked execution and claim guards,,target_group_excess_mean_zero,,,,,,True
+A. Locked execution and claim guards,,target_rank_bounds,,,,,,True
+A. Locked execution and claim guards,,minimum_group_size,,,,,,True
+A. Locked execution and claim guards,,unique_prediction_keys,,,,,,True
+A. Locked execution and claim guards,,full_horizon_label_maturity,,,,,,True
+A. Locked execution and claim guards,,all_required_contexts_complete,,,,,,True
+A. Locked execution and claim guards,,all_required_methods_complete,,,,,,True
+A. Locked execution and claim guards,,finite_group_metrics,,,,,,True
+A. Locked execution and claim guards,,candidate_direction_stable_across_majority_seeds,,,,,,True
+A. Locked execution and claim guards,,candidate_direction_stable_across_majority_folds,,,,,,True
+A. Locked execution and claim guards,,ndcg_not_worse,,,,,,False
+A. Locked execution and claim guards,,top_quintile_precision_not_worse,,,,,,True
+B. Prespecified concentration checks,POOLED_LGBM_RANK_REGRESSION,Exclude Thailand,176,0.0570691586999153,"[0.023964, 0.090596]",0.0023924729689441,0.6022727272727273,True
+B. Prespecified concentration checks,HISTORICAL_MEAN_EXCESS_RETURN,Exclude Thailand,176,0.0526075907400923,"[0.012235, 0.094383]",0.0216515490014972,0.5568181818181818,True
+B. Prespecified concentration checks,POOLED_LGBM_RANK_REGRESSION,Exclude horizon 40,140,0.0635757936349242,"[0.026862, 0.100127]",0.0023924729689441,0.6285714285714287,True
+B. Prespecified concentration checks,HISTORICAL_MEAN_EXCESS_RETURN,Exclude horizon 40,140,0.0531997448966407,"[0.007426, 0.100765]",0.0403932184343163,0.5571428571428572,True
+C. Leave-one-market-out zero tests,HISTORICAL_MEAN_EXCESS_RETURN,Omit ID,176,0.0831173174191384,"[0.041177, 0.124182]",0.0003399830008499,0.5965909090909091,True
+C. Leave-one-market-out zero tests,HISTORICAL_MEAN_EXCESS_RETURN,Omit MY,176,0.0675615232109705,"[0.028368, 0.107097]",0.002069461744304,0.5909090909090909,True
+C. Leave-one-market-out zero tests,HISTORICAL_MEAN_EXCESS_RETURN,Omit PH,176,0.0630918247195522,"[0.022043, 0.103630]",0.0057029406594186,0.5681818181818181,True
+C. Leave-one-market-out zero tests,HISTORICAL_MEAN_EXCESS_RETURN,Omit TH,176,0.0526075907400923,"[0.012235, 0.094383]",0.0216515490014972,0.5568181818181818,True
+C. Leave-one-market-out zero tests,HISTORICAL_MEAN_EXCESS_RETURN,Omit VN,176,0.0565458650736829,"[0.015992, 0.096830]",0.0109765940274414,0.5738636363636364,True
+C. Leave-one-market-out zero tests,POOLED_LGBM_RANK_REGRESSION,Omit ID,176,0.0623259159923482,"[0.029788, 0.094836]",0.0009066213355998,0.6022727272727273,True
+C. Leave-one-market-out zero tests,POOLED_LGBM_RANK_REGRESSION,Omit MY,176,0.073527777577603,"[0.042032, 0.104560]",0.0003399830008499,0.6534090909090909,True
+C. Leave-one-market-out zero tests,POOLED_LGBM_RANK_REGRESSION,Omit PH,176,0.0746580369187863,"[0.042933, 0.106371]",0.0003399830008499,0.6306818181818182,True
+C. Leave-one-market-out zero tests,POOLED_LGBM_RANK_REGRESSION,Omit TH,176,0.0570691586999153,"[0.023964, 0.090596]",0.0023924729689441,0.6022727272727273,True
+C. Leave-one-market-out zero tests,POOLED_LGBM_RANK_REGRESSION,Omit VN,176,0.0678758703146115,"[0.036058, 0.099949]",0.0005666383347499,0.625,True

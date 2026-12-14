@@ -1,0 +1,2 @@
+f4637e30d00b7456db58b986f9e658dc7890ca8fe0efb5a92b484cdcf0a00c11  market=ID/part-00000.parquet
+9aefcf3b1fb1364891e2a08f3d50c35eb391adf38984303fbbe9c435bea3af0e  market=MY/part-00000.parquet

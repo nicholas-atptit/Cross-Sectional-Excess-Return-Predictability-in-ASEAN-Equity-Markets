@@ -1,0 +1,72 @@
+{
+  "status": "completed",
+  "classification": "NO_SUPERIORITY",
+  "markets": [
+    "ID",
+    "MY",
+    "TH",
+    "VN",
+    "PH"
+  ],
+  "market_count": 5,
+  "horizons": [
+    20,
+    40
+  ],
+  "outer_folds": 4,
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "prediction_rows_total": 548010,
+  "primary_prediction_rows": 30445,
+  "primary_market_date_groups": 220,
+  "best_candidate_model": "POOLED_LGBM_RANK_REGRESSION",
+  "strongest_eligible_baseline": "HISTORICAL_MEAN_EXCESS_RETURN",
+  "candidate_macro_mean_rank_ic": 0.06709135190065288,
+  "baseline_macro_mean_rank_ic": 0.06458482423268733,
+  "paired_rank_ic_improvement": 0.002506527667965551,
+  "paired_ci_low": -0.02798995664381933,
+  "paired_ci_high": 0.03344149566150902,
+  "adjusted_p_value": 0.8690261947610478,
+  "candidate_macro_ndcg_at_20": 0.6904919357814103,
+  "baseline_macro_ndcg_at_20": 0.691769097682612,
+  "candidate_top_quintile_precision": 0.276969696969697,
+  "baseline_top_quintile_precision": 0.2759090909090909,
+  "markets_won": 1,
+  "markets_tied": 0,
+  "markets_lost": 4,
+  "market_horizon_cells_won": 3,
+  "market_horizon_cells_total": 10,
+  "seeds_won": 4,
+  "seeds_total": 5,
+  "folds_won": 3,
+  "folds_total": 4,
+  "best_market": "TH",
+  "worst_market": "PH",
+  "best_horizon": 40,
+  "worst_horizon": 20,
+  "ablation_supported_components": [
+    "LGBM_LAMBDARANK",
+    "POOLED_LGBM_RANK_REGRESSION"
+  ],
+  "robustness_checks_passed": 11,
+  "robustness_checks_total": 12,
+  "full_superiority_criteria": {
+    "paired_rank_ic_improvement_positive": true,
+    "confidence_interval_lower_above_zero": false,
+    "adjusted_p_below_0_05": false,
+    "markets_won_at_least_3": false,
+    "market_horizon_cells_won_at_least_6": false,
+    "seeds_won_at_least_3": true,
+    "folds_won_at_least_3": true,
+    "ndcg_not_worse": false,
+    "top_quintile_precision_not_worse": true,
+    "robustness_checks_passed_at_least_8": true,
+    "no_material_leakage_or_execution_failure": true
+  },
+  "design_lock_sha256": "bdd0ea31f3687aaf537b2312ae3f8471205d4de85ef09dce7f1324b9b256f371"
+}

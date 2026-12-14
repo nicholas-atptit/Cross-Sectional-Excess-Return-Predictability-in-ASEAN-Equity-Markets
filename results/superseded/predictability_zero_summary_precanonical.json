@@ -1,0 +1,87 @@
+{
+  "status": "completed",
+  "classification": "CROSS_SECTIONAL_PREDICTABILITY_SUPPORTED",
+  "methods": [
+    "POOLED_LGBM_RANK_REGRESSION",
+    "HISTORICAL_MEAN_EXCESS_RETURN"
+  ],
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20260730,
+  "bh_test_family_size": 68,
+  "predictability_zero_lock_sha256": "2653a6f003fae3957a5d3236b5493c25819b64fbcc0d7adc50a39a87b227e332",
+  "source_group_metrics_sha256": "b662298259634439968410efa9956667024519d4ff9611af6baea0c9b7d416fd",
+  "best_horizon_by_method": {
+    "POOLED_LGBM_RANK_REGRESSION": 40,
+    "HISTORICAL_MEAN_EXCESS_RETURN": 40
+  },
+  "primary": [
+    {
+      "analysis_id": "HISTORICAL_MEAN_EXCESS_RETURN|overall|all",
+      "method": "HISTORICAL_MEAN_EXCESS_RETURN",
+      "scope_type": "overall",
+      "scope_value": "all",
+      "subset_note": "All five markets and both locked horizons; seeds averaged.",
+      "excluded_market": "",
+      "excluded_horizon": "",
+      "macro_mean_rank_ic": 0.06458482423268731,
+      "median_rank_ic": 0.07725551706852447,
+      "ci_low": 0.028032776226874445,
+      "ci_high": 0.10064242430915804,
+      "raw_p_value": 0.00044997750112494374,
+      "positive_ic_date_rate": 0.5772727272727273,
+      "ic_information_ratio": 0.22306078999516027,
+      "market_count": 5,
+      "horizon_count": 2,
+      "date_observations": 220,
+      "positive_ic_observations": 127,
+      "bootstrap_replicates": 20000,
+      "block_lengths": "20:2;40:2",
+      "adjusted_p_value_bh": 0.0013908395489316443,
+      "ci_excludes_zero_positive": true,
+      "significant_raw_0_05": true,
+      "significant_bh_0_05": true,
+      "positive_ic_date_percentage": 57.72727272727273
+    },
+    {
+      "analysis_id": "POOLED_LGBM_RANK_REGRESSION|overall|all",
+      "method": "POOLED_LGBM_RANK_REGRESSION",
+      "scope_type": "overall",
+      "scope_value": "all",
+      "subset_note": "All five markets and both locked horizons; seeds averaged.",
+      "excluded_market": "",
+      "excluded_horizon": "",
+      "macro_mean_rank_ic": 0.06709135190065288,
+      "median_rank_ic": 0.06167011327775718,
+      "ci_low": 0.037978825112044576,
+      "ci_high": 0.09536985653566227,
+      "raw_p_value": 4.999750012499375e-05,
+      "positive_ic_date_rate": 0.6227272727272728,
+      "ic_information_ratio": 0.3184831303564194,
+      "market_count": 5,
+      "horizon_count": 2,
+      "date_observations": 220,
+      "positive_ic_observations": 137,
+      "bootstrap_replicates": 20000,
+      "block_lengths": "20:2;40:2",
+      "adjusted_p_value_bh": 0.00033998300084995745,
+      "ci_excludes_zero_positive": true,
+      "significant_raw_0_05": true,
+      "significant_bh_0_05": true,
+      "positive_ic_date_percentage": 62.27272727272728
+    }
+  ],
+  "classification_criteria": {
+    "method_primary_pass": {
+      "POOLED_LGBM_RANK_REGRESSION": true,
+      "HISTORICAL_MEAN_EXCESS_RETURN": true
+    },
+    "full_support_checks": {
+      "both_models_primary_pass": true,
+      "both_models_excluding_thailand_ci_low_above_zero": true,
+      "both_models_excluding_best_horizon_ci_low_above_zero": true,
+      "all_leave_one_market_out_ci_lows_above_zero": true
+    }
+  },
+  "created_at_utc": "2026-07-29T18:56:30.839051+00:00",
+  "claim_constraint": "No candidate-minus-baseline superiority test or interpretation."
+}

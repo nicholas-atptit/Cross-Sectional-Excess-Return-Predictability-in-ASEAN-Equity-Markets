@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying results, please cite the paper listed below."
+title: "Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods"
+type: software
+abstract: >-
+  Replication package for the RIVF 2026 paper. It contains the data pipeline, the
+  feature and target construction, the 18 registered baseline, candidate, and
+  ablation models, the purged validation and evaluation code, the canonical
+  inference implementation, the aggregate result tables, and the manuscript
+  figures. The licensed price panel, the row-level predictions, and the
+  camera-ready manuscript are not redistributed.
+repository-code: "https://github.com/nicholas-atptit/Cross-Sectional-Excess-Return-Predictability-in-ASEAN-Equity-Markets"
+authors:
+  - family-names: Luong
+    given-names: Minh Quan
+    affiliation: "Posts and Telecommunications Institute of Technology, Hanoi, Vietnam"
+    email: quanlm.b24kd070@stu.ptit.edu.vn
+  - family-names: Nguyen
+    given-names: Nguyet Ha
+    affiliation: "National Economics University, Hanoi, Vietnam"
+    email: 11230058@st.neu.edu.vn
+abstract: >-
+  Absolute direction forecasts can be dominated by common market movement and need
+  not reveal whether stocks can be ordered relative to national peers. This study
+  evaluates cross-sectional excess-return ranking in Indonesia, Malaysia, Thailand,
+  Vietnam, and the Philippines and separates predictive content from the incremental
+  value of machine learning. Future 20- and 40-session adjusted-price returns are
+  demeaned by the equal-weight return of eligible same-market stocks and converted to
+  within-group ranks. Nine price-derived signals, nine baselines, five pooled
+  candidates, and four ensemble ablations are evaluated under four expanding purged
+  folds and five seeds. The selected pooled LightGBM rank-regression candidate
+  achieves equal-market Rank IC 0.067091 (95% CI [0.038721, 0.096189]); the strongest
+  eligible baseline, historical mean excess return, achieves 0.064585 ([0.028859,
+  0.101449]). Their paired difference is 0.002507 ([-0.027990, 0.033441],
+  BH-adjusted p = 0.869026). Market-relative predictability is supported at the macro
+  level; reliable incremental machine-learning superiority and cross-market
+  uniformity are not. The benchmark is retrospective and does not establish
+  profitability or prospective deployability.
+keywords:
+  - cross-sectional predictability
+  - excess-return ranking
+  - machine learning
+  - learning to rank
+  - ASEAN equity markets
+  - model evaluation
+  - reproducible research
+preferred-citation:
+  type: conference-paper
+  title: "Cross-Sectional Excess-Return Predictability in ASEAN Equity Markets: A Comparative Benchmark of Machine Learning and Traditional Methods"
+  authors:
+    - family-names: Luong
+      given-names: Minh Quan
+      affiliation: "Posts and Telecommunications Institute of Technology, Hanoi, Vietnam"
+      email: quanlm.b24kd070@stu.ptit.edu.vn
+    - family-names: Nguyen
+      given-names: Nguyet Ha
+      affiliation: "National Economics University, Hanoi, Vietnam"
+      email: 11230058@st.neu.edu.vn
+  year: 2026
+  conference:
+    name: "2026 RIVF International Conference on Computing and Communication Technologies (RIVF)"
+  pages: "860-865"
+  publisher:
+    name: IEEE
+  isbn: "979-8-3195-7893-8"

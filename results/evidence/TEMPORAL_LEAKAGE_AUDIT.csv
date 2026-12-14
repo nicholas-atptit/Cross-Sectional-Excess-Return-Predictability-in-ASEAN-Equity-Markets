@@ -1,0 +1,10 @@
+feature,information_cutoff,implementation,status,notes
+momentum_20,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+momentum_60,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+momentum_120,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+reversal_5,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+historical_mean_excess_return_252,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+volatility_20,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+volatility_60,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+beta_60,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.
+residual_momentum_60,prediction date t,ticker-local trailing transformation; no negative shift except target future_date,PASS,Cross-sectional median/rank at market-date-horizon is contemporaneous and uses only t observations.

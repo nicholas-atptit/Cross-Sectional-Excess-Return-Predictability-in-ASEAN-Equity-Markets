@@ -1,0 +1,32 @@
+# Generated experiment output (contains per-security returns; never published)
+outputs/
+outputs_smoke/
+
+# Licensed inputs. The committed synthetic sample under data/sample/ is
+# deliberately NOT ignored: it is part of the smoke test.
+data/processed/
+data/harmonised/
+data/claim_status=*/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secrets: never commit any of these
+.env
+.env.*
+*.pem
+*.key
+credentials.json

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "execution_complete": true,
+  "required_contexts": 200,
+  "actual_contexts": 200,
+  "required_methods": [
+    "MOMENTUM",
+    "REVERSAL",
+    "HISTORICAL_MEAN_EXCESS_RETURN",
+    "LOW_VOLATILITY",
+    "BETA",
+    "RESIDUAL_MOMENTUM",
+    "LOCAL_RIDGE_RANKER",
+    "LOCAL_HIST_GB_RANK_REGRESSION",
+    "EQUAL_WEIGHT_LINEAR_SIGNAL",
+    "POOLED_RIDGE_RANKER",
+    "PAIRWISE_LOGISTIC_RANKER",
+    "LGBM_LAMBDARANK",
+    "POOLED_LGBM_RANK_REGRESSION",
+    "SIMPLE_RANK_ENSEMBLE",
+    "ENSEMBLE_NO_RIDGE",
+    "ENSEMBLE_NO_PAIRWISE",
+    "ENSEMBLE_NO_LAMBDARANK",
+    "ENSEMBLE_NO_LGBM_REGRESSION"
+  ],
+  "missing_methods": [],
+  "prediction_keys_unique": true,
+  "maturity_checks_passed": true,
+  "group_metrics_finite": true,
+  "classification": "NO_SUPERIORITY"
+}

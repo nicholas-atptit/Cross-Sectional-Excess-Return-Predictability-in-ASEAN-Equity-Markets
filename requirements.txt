@@ -1,0 +1,19 @@
+# Recorded execution environment of the locked run (Python 3.13.5, Windows 11).
+# These exact pins reproduce results/inference/CANONICAL_ZERO_TEST_FAMILY.csv
+# byte for byte. Different pandas or numpy versions can change float formatting
+# and therefore byte-level hashes.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+lightgbm==4.6.0
+pyarrow==23.0.1
+PyYAML==6.0.3
+
+# Not part of the execution environment: required only for
+# scripts/make_figures.py. Figure files are numerically equivalent across
+# Matplotlib versions but not byte-identical.
+matplotlib==3.11.2
+
+# Test runner for tests/.
+pytest==9.2.0

@@ -1,0 +1,10 @@
+# Store every file byte-exact. Several documents in this repository quote
+# SHA-256 hashes of specific files, and Git's autocrlf/eol normalisation would
+# break those claims at clone time.
+* -text
+
+# Explicit binary declarations (belt and braces; -text above already covers them)
+*.png binary
+*.pdf binary
+*.parquet binary
+*.zip binary

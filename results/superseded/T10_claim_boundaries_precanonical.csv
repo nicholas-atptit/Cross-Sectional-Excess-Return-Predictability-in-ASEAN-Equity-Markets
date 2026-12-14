@@ -1,0 +1,14 @@
+Claim or hypothesis,Locked status,Evidence,Safe wording,Boundary
+H1: positive macro cross-sectional predictability,Supported for both fixed methods,"Candidate 0.067091, CI [0.037979, 0.095370], BH p=0.000340; baseline 0.064585, CI [0.028033, 0.100642], BH p=0.001391",Cross-sectional predictability is supported at the equal-market macro level.,Two-sided bootstrap; retrospective developmental sample
+H2: incremental ML value over strongest baseline,Not supported,"Difference +0.002507, CI [-0.027990, 0.033441], BH p=0.869026",Incremental ML superiority was not established.,Does not establish equivalence or that ML is useless
+H3: uniformity across markets and horizons,Not supported,"4/10 market, 3/20 market-horizon, and 5/8 fold zero tests clear the 68-test BH threshold",Predictability is heterogeneous below the macro level.,Market states were not tested
+H4: feature and model contribution,Only descriptively and partially evaluated,Removing LambdaRank lowers ensemble IC by 0.001850; removing pooled LightGBM regression lowers it by 0.018567,Two ensemble components make positive descriptive contributions in the saved macro metric.,"No feature-group ablation, confidence interval, p-value, or candidate-internal attribution"
+Candidate point estimate exceeds baseline,Directionally true,+0.002507 Rank IC,The candidate point estimate is slightly higher.,Not statistically reliable; candidate loses four of five markets
+Candidate uniformly dominates secondary metrics,False,NDCG@20 lower by 0.001277; top-quintile precision higher by 0.001061,Secondary diagnostics are mixed.,No saved inferential tests for secondary-metric differences
+Macro evidence depends on Thailand,Not supported,Both methods remain positive when Thailand is omitted,The macro zero-test result is not solely driven by Thailand.,Does not remove local heterogeneity
+Macro evidence depends on horizon 40,Not supported,Both methods remain positive after excluding horizon 40,Support remains at the 20-session horizon.,Candidate incremental effect is negative at horizon 40
+Profitability,Not tested,"No costs, turnover, portfolio construction, or implementable strategy",No profitability claim is made.,Top-minus-bottom excess return is a diagnostic only
+Deployability,Not tested,No live deployment or untouched future confirmation,Deployment requires further validation.,Do not describe the candidate as production-ready
+Causality,Not tested,Predictive association design,Results are predictive associations.,Do not assign economic causes
+Universal ASEAN generalization,Not supported,Five current-constituent national samples; equal-market macro,Evidence pertains to the five studied samples.,No ASEAN-wide universal claim
+Future confirmation,Required,Developmental post-selection and retrospective universe,An untouched future period with point-in-time membership is required.,Current results are not untouched confirmation

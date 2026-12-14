@@ -1,0 +1,7 @@
+Market,Exchange,Index,Source lane,Adjustment basis,Securities,Source rows,Market sessions,Source start,Source end,Volume coverage,Target rows,Target groups,Minimum group size,Maximum group size,Unique evaluation groups,Unique evaluation asset rows,Candidate rows (five seeds)
+ID,IDX,IDX30,yahoo,provider_adjusted_close_audited,25,57200,2288.0,2016-01-04,2026-05-29,1.0,112900,4516,25,25,44,1100,5500
+MY,Bursa,FBM_KLCI,yahoo,provider_adjusted_close_audited,27,61776,2288.0,2016-01-04,2026-05-29,1.0,121932,4516,27,27,44,1188,5940
+TH,SET,SET50,yahoo,provider_adjusted_close_audited,27,61776,2288.0,2016-01-04,2026-05-29,1.0,121932,4516,27,27,44,1188,5940
+VN,HOSE,VN30,vnstock_KBS,user_accepted_close_materialized_as_adj_close,30,68393,2598.0,2016-01-04,2026-06-01,1.0,134966,5132,10,30,44,1296,6480
+PH,PSE,PSEi,mmangkad_pse_data_scraper,user_accepted_close_materialized_as_adj_close,30,39337,1322.0,2021-01-04,2026-06-01,0.0,76874,2584,27,30,44,1317,6585
+TOTAL,,,mixed,june_2026_current_constituents_observed_retrospectively,139,288482,,2016-01-04,2026-06-01,,568604,21264,10,30,220,6089,30445

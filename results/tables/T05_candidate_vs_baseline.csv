@@ -1,0 +1,12 @@
+Panel,Statistic,Candidate,Baseline,Candidate minus baseline,95% CI,Raw p-value,BH-adjusted p-value,Scope or count
+A. Descriptive macro metrics,Mean Rank IC,0.06709135190065288,0.06458482423268733,0.0025065276679655524,,,,Equal-market macro
+A. Descriptive macro metrics,NDCG@20,0.6904919357814103,0.691769097682612,-0.00127716190120164,,,,Equal-market macro
+A. Descriptive macro metrics,Top-quintile precision,0.276969696969697,0.2759090909090909,0.0010606060606060952,,,,Equal-market macro
+A. Descriptive macro metrics,Top-minus-bottom excess-return diagnostic,0.0230707342690257,0.0166961955679198,0.0063745387011059015,,,,Equal-market macro
+A. Descriptive macro metrics,Seed-specific positive-IC rate,0.6136363636363636,0.5772727272727273,0.036363636363636376,,,,Equal-market macro
+B. Paired Rank IC inference,Paired mean Rank IC difference,,,0.0025065276679655,"[-0.027990, 0.033441]",0.8690261947610478,0.8690261947610478,220 unique market-date-horizon observations
+B. Paired Rank IC inference,Markets won / tied / lost,,,,,,,1 / 0 / 4
+B. Paired Rank IC inference,Market-horizon cells won / total,,,,,,,3 / 10
+B. Paired Rank IC inference,Seeds won / total,,,,,,,4 / 5
+B. Paired Rank IC inference,Folds won / total,,,,,,,3 / 4
+B. Paired Rank IC inference,Locked classification,,,,,,,NO_SUPERIORITY

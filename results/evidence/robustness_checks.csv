@@ -1,0 +1,13 @@
+check,passed
+target_group_excess_mean_zero,True
+target_rank_bounds,True
+minimum_group_size,True
+unique_prediction_keys,True
+full_horizon_label_maturity,True
+all_required_contexts_complete,True
+all_required_methods_complete,True
+finite_group_metrics,True
+candidate_direction_stable_across_majority_seeds,True
+candidate_direction_stable_across_majority_folds,True
+ndcg_not_worse,False
+top_quintile_precision_not_worse,True
