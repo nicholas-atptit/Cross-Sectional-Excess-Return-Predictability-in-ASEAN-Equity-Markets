@@ -2,13 +2,24 @@
 
 ## Archive location
 
+Artifacts are identified by portable logical identifiers rather than local
+filesystem paths:
+
+| Identifier | Refers to |
+|---|---|
+| `ARCHIVE:A146` | The authors' research archive root for this paper. Path withheld; not part of the published tree. |
+| `ARCHIVE:A146/paper05` | The paper-local implementation directory inside that archive. |
+| `ARCHIVE:A146/revision` | Revision working directories for the six-page version. |
+| `ARTIFACT:CAMERA-READY-A146` | The author-held camera-ready PDF, filename `a146-luong stamped-e.pdf`. |
+
 | Item | Value |
 |---|---|
-| Research workspace | `K:\VSEF NEW PAPER` (A146 / paper 05 lane) |
-| Implementation directory | `papers/paper_05_cross_sectional_ranking/` |
-| Git state of that directory | **Untracked** in the working tree at commit `fa139c1ce55768ed6bcbd4d360243fa820c889b7`, branch `revision/efi2026-reviewer-response` |
-| Camera-ready manuscript | `C:\Users\luong\Downloads\a146-luong stamped-e.pdf`, 6 pages, SHA-256 `a88c56702ba9cd5dd104dd189e5b39b638fd2530cbde74e0d4a3c9b0afa053d5` |
-| Revision working directory | `paper_outputs/rivf2026_full_revision_v1/`, `paper_outputs/rivf2026_reverification/` |
+| Research workspace | `ARCHIVE:A146` |
+| Implementation directory | `ARCHIVE:A146/paper05`, relative path `papers/paper_05_cross_sectional_ranking/` |
+| Git state of that directory | **Untracked** in the archive working tree at commit `fa139c1ce55768ed6bcbd4d360243fa820c889b7`, branch `revision/efi2026-reviewer-response` |
+| Camera-ready manuscript | `ARTIFACT:CAMERA-READY-A146`, 6 pages, pp. 860-865, SHA-256 `a88c56702ba9cd5dd104dd189e5b39b638fd2530cbde74e0d4a3c9b0afa053d5` |
+| Revision working directory | `ARCHIVE:A146/revision` (`paper_outputs/rivf2026_full_revision_v1/`, `paper_outputs/rivf2026_reverification/`) |
+| Block-length sensitivity workspace | `ARCHIVE:A146/revision` (`paper2_minor_revision_final_v3/`), see `results/sensitivity/README.md` |
 
 Because the implementation directory is not tracked by Git, its identity is
 recorded here by file hash rather than by a commit or tree object. A reader
@@ -80,6 +91,8 @@ and the `archive_path` fields recorded when the files were staged.
 | Row-level derived data | `cross_sectional_targets.parquet` (83.8 MB), `predictions_cross_sectional.parquet` (2.6 MB), 6 context `predictions.parquet` files | 88.76 MB | Reveal per-security forward returns; derived from the restricted panel | Regenerate with `run_experiment.py` from your own inputs |
 | Camera-ready manuscript | `a146-luong stamped-e.pdf` (6 pp., IEEE stamp, ISBN 979-8-3195-7893-8) | 294,940 B | IEEE copyright; permission to redistribute not established | IEEE / RIVF proceedings |
 | Manuscript drafts | 9 files (DOCX, PDF, TEX, MD, cover letter, title page, supplementary) | 2.93 MB | Superseded drafts; copyright; contain internal revision notes | Not published |
+| Formatted supplementary document (six-page version) | `PAPER2_SUPPLEMENTARY_STATISTICAL_CHECKS.docx` / `.pdf` | 2 files | IEEE-copyrighted manuscript material; its underlying tables are published in `results/sensitivity/` | Not published |
+| Reviewer response and revision correspondence | `PAPER2_RESPONSE_TO_REVIEWER.docx` / `.pdf`, reviewer comments, change ledgers | 2 + several files | Private review correspondence; not a research artifact | Not published |
 | Model wrappers | 19 small modules under `src/models/` | ~20 KB | Documentation-only wrappers; they import a repository-level `shared` package that is not part of this paper and are not on the executed path (`legacy_models.py` holds the executed implementations) | Archive only |
 | Presentation notebooks | 7 notebooks | ~30 KB | Depend on the same `shared` package and on archive-local paths; presentation artifacts, not the experiment | Archive only |
 | Release archives | 2 ZIPs (80.1 MB, 5.0 MB) | 85.11 MB | Duplicate of files published here, plus the restricted panel and row-level predictions | Not published |

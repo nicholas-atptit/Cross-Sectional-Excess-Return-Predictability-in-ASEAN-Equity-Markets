@@ -197,6 +197,14 @@ macro Rank IC by 0.001850 and removing pooled LightGBM rank regression by
 *Figure 1 of the paper, regenerated from the published inference tables by
 `scripts/make_figures.py`.*
 
+**Block-length sensitivity.** Repeating all three families at L = 1, 3, 4 leaves
+the two headline conclusions unchanged: both methods keep a positive macro mean,
+a positive lower limit, and a 68-family BH p below 0.05, and every paired
+interval still includes zero. Seven BH-adjusted zero-test decisions change, and
+the ID-20 cell passes its ten-test family only at L = 4 (raw p 0.004799, BH
+p 0.047990), which is a local sensitivity result and not evidence for H2. The
+tables are in `results/sensitivity/`.
+
 Cross-sectional predictability is therefore supported at the regional macro
 level, while statistically reliable incremental machine-learning superiority and
 cross-market uniformity are not. The benchmark is retrospective and establishes
@@ -225,18 +233,23 @@ neither profitability nor prospective deployability.
 │   ├── run_experiment.py         # stage driver: data, experiment, metrics
 │   ├── reproduce_inference.py    # 83 inference rows from published metrics
 │   ├── make_figures.py           # manuscript figures from published tables
+│   ├── verify_artifacts.py       # checksum and coverage check of the manifest
 │   ├── synthetic_panel.py        # deterministic simulated panel
 │   └── make_synthetic_sample.py  # writes data/sample/
 ├── tests/
 │   ├── test_pipeline.py          # end-to-end smoke on synthetic data
 │   └── test_inference.py         # bootstrap, BH, frozen-table consistency
 ├── results/
+│   ├── ARTIFACT_MANIFEST.csv     # 102 artifacts: path, size, SHA-256, status
 │   ├── inference/                # canonical 83-row inference record
 │   ├── metrics/                  # date-level Rank IC and aggregations
 │   ├── tables/                   # archived table exports
+│   ├── sensitivity/              # block-length L=1-4 families (Supplementary Table S1)
 │   ├── figures/                  # manuscript, experiment, supplementary figures
 │   ├── evidence/                 # leakage, fold, data-quality, robustness audits
 │   └── superseded/               # pre-revision exports, retained as audit evidence
+├── .github/workflows/
+│   └── verify.yml                # checksums, tests, inference reproduction
 └── docs/
     ├── METHODOLOGY.md
     ├── DATA_DICTIONARY.md
@@ -285,6 +298,9 @@ For the synthetic sample, no preparation is needed — it ships in `data/sample/
 ## 13. Reproducing experiments
 
 ```bash
+# checksums: every published artifact against its recorded SHA-256
+python scripts/verify_artifacts.py
+
 # smoke: synthetic panel, seconds, no licensed data
 pytest tests -q
 python scripts/run_experiment.py --smoke --stage all
@@ -303,12 +319,17 @@ python scripts/run_experiment.py --stage metrics
 python scripts/reproduce_inference.py --verify --metrics outputs/metrics/group_metrics.csv
 ```
 
+The first three steps require no licensed data and no credentials; they are the
+ones the GitHub Actions workflow `.github/workflows/verify.yml` executes.
+
 ### What has actually been verified
 
 | Claim | Status |
 |---|---|
 | Code runs end to end (synthetic panel) | **Reproduced** — 11 tests pass; 4 contexts, 18 methods, 504 group metrics |
 | 83 inference rows follow from published date-level metrics | **Reproduced** — `--verify` PASS; zero family byte-identical (`7791b2f5…`) |
+| Published artifacts match their recorded checksums | **Verified** — 102/102 rows in `results/ARTIFACT_MANIFEST.csv`, no unlisted file |
+| Block-length sensitivity at L=2 matches the reproduced inference | **Cross-verified** — 68/5/10 rows, max difference 0, 0, 1.11e-16; L=1,3,4 are archived, not recomputed here |
 | Manuscript figures follow from published tables | **Partially reproduced** — same content, near-identical dimensions, not byte-identical |
 | Row-level results follow from the price panel | **Not re-executed** — the licensed panel is withheld |
 | Original zero-test export can be regenerated | **Not reproducible** — documented seed-provenance defect, superseded by the canonical family |

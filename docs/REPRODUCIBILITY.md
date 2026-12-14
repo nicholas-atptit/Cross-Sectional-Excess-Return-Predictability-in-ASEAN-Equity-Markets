@@ -1,6 +1,6 @@
 # Reproducibility
 
-Five things can be checked here, and they are not equally strong. They are
+Six things can be checked here, and they are not equally strong. They are
 listed in the order in which an independent reader can reach them.
 
 | # | Claim | Status in this repository | How it was checked |
@@ -10,6 +10,7 @@ listed in the order in which an independent reader can reach them.
 | 3 | The manuscript figures follow from the published tables | **Partially reproduced** | `make_figures.py` regenerates all four; same content and near-identical pixel dimensions, not byte-identical |
 | 4 | The row-level results (548,010 predictions, 19,800 group metrics) follow from the price panel | **Not re-executed here** | The licensed panel is not redistributable; the archived outputs are published instead |
 | 5 | The original zero-test export can be regenerated | **Cannot be reproduced** | Documented provenance defect; superseded by the canonical family. See `../results/superseded/README.md` |
+| 6 | The block-length sensitivity tables (L = 1-4) follow from the same metrics | **Archived, cross-verified** | `results/sensitivity/`: the L = 2 files equal the reproduced canonical inference exactly (68/5/10 rows, max difference 0, 0, 1.11e-16); L = 1, 3, 4 are archived and were not recomputed here |
 
 Nothing in this repository has been re-run against the proprietary panel while
 preparing the publication. Claim 2 is the strongest available evidence for the
@@ -45,6 +46,9 @@ hash, although the estimates will agree.
 ## Commands
 
 ```bash
+# 0. verify every published artifact against its recorded size and SHA-256
+python scripts/verify_artifacts.py
+
 # 1. smoke test: synthetic panel, no licensed data, about 2 s
 pytest tests -q
 python scripts/run_experiment.py --smoke --stage all
@@ -55,6 +59,10 @@ python scripts/reproduce_inference.py --verify
 # 3. regenerate the four manuscript figures from published tables
 python scripts/make_figures.py --output outputs/figures
 ```
+
+Steps 0-2 need no licensed data and no credentials. They are also what the
+GitHub Actions workflow `.github/workflows/verify.yml` runs on every push to
+`main`.
 
 Expected output of step 2:
 
@@ -72,6 +80,31 @@ Expected output of step 2:
 
 Step 2 takes about a minute: 68 zero tests x 20,000 replicates plus 15 paired
 tests x 5,000. Step 1 takes a few seconds.
+
+## Artifact integrity
+
+`results/ARTIFACT_MANIFEST.csv` is the machine-readable register: 102 rows, one
+per published research artifact, each with a stable artifact ID, repository-
+relative path, byte size, SHA-256, kind, the manuscript element it supports, its
+reproduction status, and any modification from the archived implementation.
+
+Reproduction status takes one of eight values: `reproduced`,
+`partially_reproduced`, `archived`, `archived_crossverified`, `superseded`,
+`synthetic`, `validated`, and `not_applicable` where a numeric status would be
+meaningless. Counts are `archived` 64, `validated` 12, `superseded` 10,
+`synthetic` 6, `reproduced` 5, `archived_crossverified` 3,
+`partially_reproduced` 1, `not_applicable` 1.
+
+`scripts/verify_artifacts.py` checks all three properties that can go wrong:
+
+- every row resolves to a file whose size and SHA-256 match the record;
+- no row points outside the repository;
+- no file under `src/`, `scripts/`, `tests/`, `config/`, `data/sample/` or
+  `results/` is missing from the manifest.
+
+The manifest does not contain its own hash, and it must be regenerated after any
+change to a covered file; otherwise the verifier fails, which is the intended
+behaviour.
 
 ## Full re-execution, if you hold the inputs
 

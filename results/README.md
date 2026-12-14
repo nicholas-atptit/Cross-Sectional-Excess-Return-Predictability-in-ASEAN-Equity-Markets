@@ -23,6 +23,8 @@ given in `../data/README.md`.
 | `figures/experiment/`, `figures/supplementary/` | The ten full-length figures and three supplementary figures. |
 | `evidence/` | Validation, robustness-guard, leakage, fold, and data-quality audits produced by the locked run. |
 | `superseded/` | Pre-revision exports that are retained as evidence of a documented inference-provenance defect and are **not** results. See `superseded/README.md`. |
+| `sensitivity/` | Block-length L = 1-4 recomputation of all three inference families (the manuscript's Supplementary Table S1 and Sections S2-S3), with its own `README.md`, the authors' summary, and the machine-readable reproducibility audit. |
+| `ARTIFACT_MANIFEST.csv` | Machine-readable register of every published research artifact: ID, path, size, SHA-256, kind, manuscript relation, reproduction status, and modification from the archive. Verified by `../scripts/verify_artifacts.py`. |
 
 ## Table numbering
 

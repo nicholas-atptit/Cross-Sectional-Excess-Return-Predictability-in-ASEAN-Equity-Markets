@@ -53,10 +53,12 @@ supports from what it does not.
 - Horizon-stride sampling does not create independent observations. Forward
   windows still overlap, and six-session gaps at fold boundaries do not remove
   that dependence.
-- Block length 2 is a pragmatic choice, not an optimum. The manuscript reports a
-  block-length sensitivity check (L=1-4) in its supplement: the macro H1 and H2
-  conclusions hold at every L, seven BH-adjusted zero-test decisions change, and
-  one cell (ID-20) passes its ten-test family only at L=4.
+- Block length 2 is a pragmatic choice, not an optimum. The block-length
+  sensitivity check (L = 1-4) is published in `../results/sensitivity/`: the macro
+  H1 and H2 conclusions hold at every L, seven BH-adjusted zero-test decisions
+  change, and one cell (ID-20) passes its ten-test family only at L=4. That cell
+  result is not corrected for examining four block lengths and does not establish
+  macro H2 or cross-market uniformity.
 - Circular moving-block resampling at the market-horizon level with equal market
   weighting is a declared design, not a universally valid correction. If
   dependence is stronger than the block structure captures, uncertainty is
@@ -99,5 +101,9 @@ field changes.
   Matplotlib version and font metrics differ from the submission environment.
 - The archived table exports use the full-length working draft's numbering, not
   the manuscript's. `results/README.md` gives the mapping that was checked.
+- The manuscript's formatted supplementary document is not published; its
+  underlying tables are, in `results/sensitivity/`. The percentage and rounding
+  conventions of the formatted document are therefore not reproducible here,
+  only the values it reports.
 - No licence has been assigned to this repository by the authors. Until one is,
   default copyright applies and reuse requires permission.

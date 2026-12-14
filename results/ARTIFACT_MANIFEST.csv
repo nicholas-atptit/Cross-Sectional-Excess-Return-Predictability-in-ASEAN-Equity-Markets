@@ -1,0 +1,103 @@
+artifact_id,path,sha256,bytes,kind,manuscript_relation,reproduction_status,modifications_from_archive
+EVD-03,results/evidence/DATA_AUDIT.csv,ee149eb1388b4f91a30b87eb376b16d504b030080d6b9592e2b7914c7f662079,1923,audit,Sec III.A data provenance and quality,archived,none
+EVD-02,results/evidence/FOLD_AUDIT.csv,e7dc222e15c970b2e092ea6f41ac9e1f94a21efe7c65930a7e5850dcff3d0942,4297,audit,Sec III.B purge and maturity,archived,none
+EVD-01,results/evidence/TEMPORAL_LEAKAGE_AUDIT.csv,fcca80feec646224e32adc66970bef9283d3064b5c71d22ad4e23d05694d0221,2049,audit,Sec III leakage controls,archived,none
+EVD-08,results/evidence/ablation_results.csv,360a92f2629f1753230929c950fce60551260a7c7a0b1ab8801c0dc6a5983e11,641,audit,Sec IV ensemble ablations,archived,none
+EVD-07,results/evidence/final_validation.json,9396c621ddceeab039fba7075705afc5ffb94ae25a581329a52182784ad863b9,786,audit,execution completeness record,archived,none
+EVD-05,results/evidence/positive_ic_date_rates.csv,51ddc52e08f3d9a863000f5145abe0246e180cc597073fb59056880dbd6eed36,9281,audit,Table V positive-IC counts,archived,none
+EVD-06,results/evidence/primary_result_summary.json,a7e16949b1ebe8d5cafd540c93d1cf00130ac119f691fcb2b82cb8e93f55f4be,2066,audit,Sec IV.A selected-pair summary,archived,none
+EVD-04,results/evidence/robustness_checks.csv,1ddffa2cabfda4b475ed7752572178433bf4519fd7f12f672b9e081f7f626fe6,421,audit,Table VII / H2 guards (one guard fails),archived,none
+SCR-03,scripts/make_figures.py,589520d586f2bac37409cbe962ef6a3982b37d251a575a4aa0ddc45da09aa94a,6510,code,Fig. 1 and supplementary figures,partially_reproduced,new in publication (adapted from the archived figure script)
+SCR-05,scripts/make_synthetic_sample.py,6ee785c2072446978e21e5bc6b3cebd8a9454855b6267f890234d9f456ef4ac3,1343,code,n/a (smoke test only),synthetic,new in publication
+SCR-02,scripts/reproduce_inference.py,d576eb989212b6fea069a324cac59102d3aa5a8ae92869947fab45dbd736ed71,18539,code,Sec III.C; Tables V-VI,reproduced,new in publication (consolidates the archived canonical scripts; implements their schedules exactly)
+SCR-01,scripts/run_experiment.py,9d1c7202fd74a186de2d4c2c98e954723f5365f884545527d54de317929f5d01,9547,code,Sec VI (reproduction entry point),validated,new in publication (replaces archive-local ad-hoc scripts)
+SCR-04,scripts/synthetic_panel.py,dcdc36a231c422189cde1fa5ee0fa8407d355dcec19197721504e5b82e77c714,2037,code,n/a (smoke test only),synthetic,new in publication
+SCR-06,scripts/verify_artifacts.py,bbad801c555304847a98e71a9cf6504467bf36e5d9ef492ce970047ea1c6e464,3644,code,n/a (artifact verification),validated,new in publication (v1.0.1); validates this manifest
+SRC-06,src/__init__.py,f8fc4f71aabd8f6b62d31af36241688f51c01f88021b0177b563863c89438a01,37,code,n/a (package marker),not_applicable,none
+SRC-01,src/data.py,f43aa5eb32e9e78314bfeef7890291aefed1144d01fca8203de9bafafde98ec0,14044,code,"Sec III.A-III.B (features, target, splits)",validated,path resolution only (2 edits; see docs/PROVENANCE.md)
+SRC-03,src/experiment.py,0feb8aba944c7eb9af0b02db2fa543254d01ea0d6147d9557bb3044c4fadf176,3526,code,Sec III.C-III.D (purged context),validated,none
+SRC-02,src/legacy_models.py,13e41a2a637d30e9ffd67e265e4316a1be81d09e1f7280241fea216e72e509d3,11279,code,Sec III.C (18 methods),validated,none
+SRC-04,src/metrics.py,933f4220672029bb1c523e10d93536cb1a74da3b97989c198a2563150801bcf3,7322,code,"Sec III.D (Rank IC, NDCG, bootstrap, BH)",validated,none
+SRC-05,src/predictability.py,52d18db57587c71a0c33b6667fbd045a84944a90df848fa66ef4fb5479cf1ffa,10982,code,Sec III.D (zero-test scopes),validated,none; the locked_source_sha256 of the canonical inference
+TST-03,tests/conftest.py,e4fba41c1bd0c7b05eb9df01992c788dc4b52e96ee2f8fda7062a024e3196b61,229,code,n/a (verification),validated,new in publication
+TST-02,tests/test_inference.py,57be7d202436a1d9d31ae6426cbe9ac20034a00013684f411dab6da06c76e14c,4730,code,n/a (verification),validated,new in publication
+TST-01,tests/test_pipeline.py,27046f1f5b5b3fa8d30f31d17780e782ecd05c07f134d916b29f6089fc39ca7a,6192,code,n/a (verification),validated,new in publication
+CFG-01,config/paper_config.yaml,46793a4266339f7c6f840947789a085de7de480d1077896d16c1e2c86290f130,6841,config,Sec III locked design; Tables I-VII,validated,none
+CFG-02,config/smoke_config.yaml,3ae3a271929d658cb7b6ad369b440a4059745ecac1fcb0623677b4e50279d71a,6194,config,n/a (smoke test only),synthetic,"new in publication; every field copied from CFG-01 except source pattern, markets, seeds, output roots"
+RT-01,requirements.txt,b3f0665b7592eb70537e04bb6ee5e853176558ee74d34ec9219727fefc0a64b5,620,config,Sec VI / installation,validated,new in publication (pins extracted from the recorded environment)
+SENS-03,results/sensitivity/BLOCK_LENGTH_SENSITIVITY.md,c23c60fe7492f6ce4e26d2a87d012f797247a1f2deda86d173e841b9de25618b,6782,documentation,Supplementary Sec S2-S3 (procedure and limits),archived,none (verbatim from the revision workspace)
+SENS-15,results/sensitivity/README.md,2eb201dfe63eee27768dee239042fe75178ebff5acc85401d1cdd47b2a817760,6073,documentation,Supplementary Table S1,archived,none (verbatim from the revision workspace)
+SENS-16,results/sensitivity/SEVEN_SIGNIFICANCE_DECISIONS_AUDIT.md,b3079569e256689fdda79f620124307a8f0b8b03e0cb9360df4bd9703f810500,7156,documentation,Supplementary Sec S3 (seven BH crossings),archived,none (verbatim from the revision workspace)
+FIG-11,results/figures/experiment/figure01_mean_rank_ic_market_horizon.png,e9628d2adad92910aa283542f78956ab6371af7920bf4d4586b64aa6b4bab70c,144322,figure,full-length draft figure,archived,none
+FIG-12,results/figures/experiment/figure02_zero_test_confidence_intervals.png,eae0e31d8e7da1334d482e1ca8153362ab460ca82e0bd6ee9e26bd02c0464427,92695,figure,full-length draft figure,archived,none
+FIG-13,results/figures/experiment/figure03_paired_rank_ic_differences.png,1710b40fd10c52b8e34b9594e88c595c44a152f275c9f173436186d1d5c136c5,104768,figure,full-length draft figure,archived,none
+FIG-14,results/figures/experiment/figure04_rank_ic_distributions_by_market.png,aa00af7dbbac9d61ddba349fb22c12059c8c335afb387ce4cd15e5b3834a0c4a,111389,figure,full-length draft figure,archived,none
+FIG-15,results/figures/experiment/figure05_cumulative_paired_rank_ic.png,e043cceddd4fa6e78682766bbd242c9c195d0afc9081c664536a69a544d95943,261121,figure,full-length draft figure,archived,none
+FIG-16,results/figures/experiment/figure06_leave_one_market_out_intervals.png,7ec9f1aa86ef07378af3e127dfb1836ba6b0a8ff9426d2a70eb0cd35189ef780,113965,figure,full-length draft figure,archived,none
+FIG-17,results/figures/experiment/figure07_ndcg_precision_diagnostics.png,6c702928fe11e3a396bae030d9d0d27461ceefed11bbcf0bb3a54876acc78510,86485,figure,full-length draft figure,archived,none
+FIG-18,results/figures/experiment/figure08_seed_fold_stability.png,0914ebc5ebccd82af0b3636360641068aca72e47eccb20eec69c73d8871fcf72,122375,figure,full-length draft figure,archived,none
+FIG-19,results/figures/experiment/figure09_robustness_summary.png,3c2cc97f53b6f886535d16793349c956eeb6bd2ae8708a855f8d89a6ef36ebe2,132956,figure,full-length draft figure,archived,none
+FIG-20,results/figures/experiment/figure10_ensemble_component_ablation.png,36b62eb0f952c3dffc8804fe89c124109b0795d37dcb82792a2efa1a11acbef1,105988,figure,full-length draft figure,archived,none
+FIG-02,results/figures/manuscript/figure01_zero_test_confidence_intervals.png,7e56647160a638fbd9f991af4134e65ed988844cedfde398bcc849dcdd4b35df,45358,figure,supplementary: predictability against zero,archived,none
+FIG-03,results/figures/manuscript/figure02_mean_rank_ic_market_horizon.png,129b8533fa3391fc54221dd3bdf495188116f5e76c56d84d5bb2198aa67ad799,64295,figure,supplementary: mean Rank IC by market and horizon,archived,none
+FIG-01,results/figures/manuscript/figure03_paired_rank_ic_differences.png,c0ec418ce114cf35401bbc0de6e2b53cfa76a7e803925eea255d224720251b06,58853,figure,Fig. 1 (candidate-minus-baseline Rank IC by market and horizon),archived,none
+FIG-04,results/figures/manuscript/figure04_leave_one_market_out_intervals.png,43cd217a540ab979110a58b6b23d0f431778f66668a6df030791f69f59ae7f0d,106372,figure,supplementary: leave-one-market-out intervals,archived,none
+FIG-21,results/figures/supplementary/figureS01_all_method_rank_ic.png,72e6a644ff204efd719f7ffd5d5fec9ae2f2ba6608e2421c1117e4a65c75985c,182196,figure,supplementary figure,archived,none
+FIG-22,results/figures/supplementary/figureS02_all_method_positive_ic.png,625a335a7b348199a7264785540b466798550e475f2ea556b6a25105e841b518,199657,figure,supplementary figure,archived,none
+FIG-23,results/figures/supplementary/figureS03_group_sample_sizes.png,b9bac3e22331af063c7ec1ab07b4621fc7453b618e37428f8a05e87b55a37f28,89171,figure,supplementary figure,archived,none
+INF-05,results/inference/CANONICAL_INFERENCE_MANIFEST.json,00ff5d54e181e5507dd73b39dce49954362e562f7dee54457eab66febf7a8ab1,1528,provenance,Tables V and VI (assembly record),archived,none
+TBL-13,results/tables/S10_design_hashes.csv,948cbdf3d1b24052589b4863ab56632277a52d5df5e02b726abe913b7b74a1fe,264,provenance,Supplementary design hashes,archived,none
+INF-01,results/inference/CANONICAL_INFERENCE.csv,d3556101e70a19bc924005ee32e68bd0486934215eb81f53486944bf21407a3c,71015,result,Tables V and VI; Sec IV (all 83 inference rows),reproduced,none
+INF-02,results/inference/CANONICAL_ZERO_TEST_FAMILY.csv,7791b2f5f1a73536785b9f58fee276a5fe9a141318dc5453b90dc3a63c05e4f0,28676,result,Table V zero-test columns; Table VII H1,reproduced,none
+INF-03,results/inference/PAIRWISE_TEST_FAMILY.csv,f104ca578636f13876a75e257dd6cb6f4078f20c047751de371a4170c31a8086,904,result,Table V five-candidate family,reproduced,none
+INF-04,results/inference/PRIMARY_CELL_BOOTSTRAP.csv,33b9beed96d8e00f45e7541d826271b05885cf9b51d6695ba95785da4713d51e,1193,result,Table VI; Fig. 1,reproduced,none
+MET-03,results/metrics/context_audit.csv,50df4a1e30e8391c6943345fe7c0ef1f45c7cd32687a1de76e8387ca16a9b4c6,20526,result,Sec III.B-III.C training contexts,archived,none
+MET-01,results/metrics/group_metrics.csv,b2d69398f640b651a668547a99121adbf1da15f042bfd6c5921f9b8e73cff9d2,2422203,result,source data for every inference row; Sec IV.A,archived,none
+MET-07,results/metrics/metrics_by_fold.csv,02b5f9d38985963c7ba1540fc07d0b3fc2b694030299e287a2b79556ae4c201b,10601,result,Sec IV.C fold dispersion,archived,none
+MET-05,results/metrics/metrics_by_market.csv,bac8be1678405e5a34254c2854cda1c1a0da1c0fd914c9c6d7c235cf4937f15a,13240,result,Table IV input,archived,none
+MET-04,results/metrics/metrics_by_market_horizon.csv,d94770f84203e987af53b24c8b67683ba3305a90c596bbb0a762adcfc205970f,25301,result,Table VI; Fig. 1 input,archived,none
+MET-06,results/metrics/metrics_by_seed.csv,24d4e5e173598ab23e65dc181ac04df7450bee1237d2cab30a4062c0463134a3,13339,result,Sec IV.C seed dispersion,archived,none
+MET-08,results/metrics/metrics_macro_equal_market.csv,4c34831a7738c2b856017bf6fd4eb0d641deff2709fa3c5dfbd15434d1c3d085,2782,result,Table IV; Sec IV.A macro,archived,none
+MET-02,results/metrics/outer_splits.csv,25076796615575463a8741811217e3f6cb461080c80a1a30f93cc1fb736c46b6,4002,result,Sec III.B fold boundaries,archived,none
+TBL-07,results/tables/S01_full_model_list.csv,0e1a566978799a80d10937429362c481a94e1bece7304e3d03191c61cbcdb3c8,1757,result,Supplementary method list,archived,none
+TBL-08,results/tables/S02_feature_dictionary.csv,9e0dddfe094c5377f709ee1e56551444bc6558eadde002f244aa12082a889016,947,result,Table I (construction and minimum-history wording),archived,none
+TBL-09,results/tables/S03_group_sample_sizes.csv,11bc35ea517cef0aa9e62ea31c9a17a8f81eb99dbc3b3336630d3b402e4f4298,587,result,Supplementary sample sizes,archived,none
+TBL-10,results/tables/S04_fold_boundaries.csv,508330e1ad13b35bd67d0ac517bc1405fd5297123f6327a6fa397bac8878919b,3961,result,Supplementary fold boundaries,archived,none
+TBL-11,results/tables/S08_robustness_checks.csv,1ddffa2cabfda4b475ed7752572178433bf4519fd7f12f672b9e081f7f626fe6,421,result,H2 robustness guards,archived,none
+TBL-12,results/tables/S09_full_macro_methods.csv,2516a7b9ead50ce0737dbaca31c38f5cd09dc96e877b43212db54f35e85b0c51,2665,result,Supplementary leaderboard,archived,none
+TBL-01,results/tables/T01_market_coverage.csv,8bccbb3788702acae97424b9aa68bc3a4fb6ca8c90b49f8d3eee61680a88188e,1092,result,Table II,archived,none
+TBL-02,results/tables/T02_design_models.csv,c8a67b1a8b61b2756beefd5a14eb1d76afe30ed788c048d91611d7a91e3e90f7,1957,result,Table III,archived,none
+TBL-03,results/tables/T03_primary_macro.csv,f98bcc39bb3c1256394d8bb1e4cf29299a3707e601da91b0975aad7f883e49b1,2246,result,Table IV and Table V (macro rows),archived,none
+TBL-04,results/tables/T05_candidate_vs_baseline.csv,43d642dba079b2b406ed50a34454b544059d34afacbedb49ccbb2ef45b039a42,1301,result,Table V (paired rows and breadth counts),archived,none
+TBL-05,results/tables/T06_market_horizon.csv,ef30a1c920add66a54a00b24b6fc700be294fbc365ba1fa63054349b7e3aa064,2023,result,Table VI,archived,none
+TBL-06,results/tables/T09_ablation.csv,a2a4d48caa1ce23edea7822924f20901a86df3f02ad3f35ca92298a85b6de263,658,result,Sec IV ablation sentence (supplementary),archived,none
+SENS-01,results/sensitivity/ALL_SIGNIFICANCE_CROSSINGS.csv,9f8b689e38a1a0998a2afd1de6f2df8db1721b8aebf51027bcf444d190fb7eae,5903,result_sensitivity,Supplementary Sec S3 (all crossings vs L=2),archived,none
+SENS-02,results/sensitivity/BLOCK_LENGTH_SENSITIVITY.csv,a7d7d7793fab342b660a060cbd31a1bfa369c8bb96061b3e9b021122d6a0e3f7,2484,result_sensitivity,Supplementary Table S1 (summary),archived,none
+SENS-04,results/sensitivity/BOOTSTRAP_REPRODUCIBILITY_AUDIT.json,4d4370a86becb3057c8c3dc92588f68689bd4926b57b353dee3d8a5843b6570a,8633,result_sensitivity,Supplementary Sec S3 (independent BH checks),archived,none
+SENS-05,results/sensitivity/CHANGED_ZERO_TESTS_ALL_L.csv,261d8364e7989b781bdc1cb49a1aadb703c33d325d3553837d07c785dd59e849,4981,result_sensitivity,Supplementary Table S1 (six IDs with any BH decision change),archived,none
+SENS-06,results/sensitivity/PAIRED_FIVE_FAMILY_L1.csv,0c39d33fe7dba0cbe6dae86a9360822d7743097bfd5b6466ec3d323ba1bbe8b0,939,result_sensitivity,Supplementary Table S1 (five paired tests at L=1),archived,none
+SENS-07,results/sensitivity/PAIRED_FIVE_FAMILY_L2.csv,fc9b0b481af0c877b7c3844f6863fdd14cc76294dc55b93e9e3a1aa55387e725,944,result_sensitivity,Supplementary Table S1 (five paired tests at L=2),archived_crossverified,none
+SENS-08,results/sensitivity/PAIRED_FIVE_FAMILY_L3.csv,8184cdaaad6f16b92dd3b7412986f07ae29d331fa04875b367f5a2ea25ca5315,938,result_sensitivity,Supplementary Table S1 (five paired tests at L=3),archived,none
+SENS-09,results/sensitivity/PAIRED_FIVE_FAMILY_L4.csv,6eb1236b074767fa80b91c78fab4b14896b5fd8edb15c969e90dda8c15789b2d,941,result_sensitivity,Supplementary Table S1 (five paired tests at L=4),archived,none
+SENS-10,results/sensitivity/PAIRED_TEN_CELL_FAMILY_L1.csv,59dff7c294e89dc1f2b2f6cb54fc8e81d47d88d2e0c247f0a55616bd2af1abb5,1306,result_sensitivity,Supplementary Table S1 (ten cells at L=1),archived,none
+SENS-11,results/sensitivity/PAIRED_TEN_CELL_FAMILY_L2.csv,f467b53bca4c0c6e9688840fe91b028648e52ce497bfe49e848a0c6947df3b50,1309,result_sensitivity,Supplementary Table S1 (ten cells at L=2),archived_crossverified,none
+SENS-12,results/sensitivity/PAIRED_TEN_CELL_FAMILY_L3.csv,8de280a2ba1378c3715b8d3a0e21887dddfcaf7e4013d95a9d9013a8c23ae468,1313,result_sensitivity,Supplementary Table S1 (ten cells at L=3),archived,none
+SENS-13,results/sensitivity/PAIRED_TEN_CELL_FAMILY_L4.csv,c26a0b4c8d07c2cd4a2408a06bd4ab75f2c843d15d93cb6af1f0f0f9063bb74c,1308,result_sensitivity,Supplementary Table S1 (ten cells at L=4),archived,none
+SENS-14,results/sensitivity/RANK_IC_SERIAL_DEPENDENCE.csv,600ad6b91050d0061cc09ce528a99534ec58065bc4b26290c61939982ce0f5e4,16934,result_sensitivity,Supplementary Sec S2 (lagged dependence),archived,none
+SENS-17,results/sensitivity/ZERO_FAMILY_L1.csv,4eca7514275920cb5af100e48d4763a4ab531ea8d4c2a1377eea26972fb50830,28843,result_sensitivity,Supplementary Table S1 (68 zero tests at L=1),archived,none
+SENS-18,results/sensitivity/ZERO_FAMILY_L2.csv,70546308dc301c8934169fec6bc8e41c904c55df97567f750f83f669235a4bb8,28825,result_sensitivity,Supplementary Table S1 (68 zero tests at L=2),archived_crossverified,none
+SENS-19,results/sensitivity/ZERO_FAMILY_L3.csv,d0ef5a7b3f0ca5871d43488b05121ceaa89677f3340df011cc97a57ade7a90a5,28830,result_sensitivity,Supplementary Table S1 (68 zero tests at L=3),archived,none
+SENS-20,results/sensitivity/ZERO_FAMILY_L4.csv,0f4391b1d167560b1a828fa33ab75ca29c60e4473a2256174ea75f9bd9a9a5ca,28823,result_sensitivity,Supplementary Table S1 (68 zero tests at L=4),archived,none
+SUP-02,results/superseded/ORIGINAL_predictability_zero_tests.csv,14f34657ae9e9e100eaad5d913b50503379010c2b5c03d5d8051099a11f4fde5,23868,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-04,results/superseded/S05_seed_fold_results_precanonical.csv,268842c89798b38ee51c79063743298582fddaa1d90137305bb7fad4ec938f08,1654,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-05,results/superseded/S06_all_zero_tests_precanonical.csv,b0f9f3ebefafe5fad7a877e09b39f2bd5a6f9b8720465b9e78e927266602f1f8,23276,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-06,results/superseded/S07_leave_one_market_out_precanonical.csv,fd213ca6c7179592b2d45406801b5ab31df2421e6ce6cefc47ce34a3a794b286,4244,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-07,results/superseded/T04_zero_tests_precanonical.csv,ae5434f261c58cb801f5c2ef90c52aa6b0ed40b464e2c6350b4c704487eb7266,618,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-08,results/superseded/T07_seed_fold_stability_precanonical.csv,268842c89798b38ee51c79063743298582fddaa1d90137305bb7fad4ec938f08,1654,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-09,results/superseded/T08_robustness_lomo_precanonical.csv,fcf8d252386b4f24cf20b5feec13c5d42ca78c6200dabe1a89819d5c1969b410,3309,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-10,results/superseded/T10_claim_boundaries_precanonical.csv,d4054ea70bf2b39ed8b568ed84fb5f9e63b6867fb7fb975cc0bcd352a1125540,2900,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-01,results/superseded/leave_one_market_out_precanonical.csv,a1da57f2eaeef18a737267074a1e456b7c340c0103ba0046d157ad5456324593,4343,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SUP-03,results/superseded/predictability_zero_summary_precanonical.json,ba2589a8a73814be85a4b7efb05142b6f7e28fa817ef3d9bebb964a1e0ec52b0,3298,superseded,not a result; audit evidence for Sec III inference repair,superseded,none
+SYN-01,data/sample/synthetic/SHA256SUMS.txt,43d44ba384457b4e664162228163706558a802baccf8181f4b24f0812e15633a,190,synthetic,not_applicable,synthetic,new in publication
+SYN-02,data/sample/synthetic/market=ID/part-00000.parquet,f4637e30d00b7456db58b986f9e658dc7890ca8fe0efb5a92b484cdcf0a00c11,99123,synthetic,not_applicable,synthetic,new in publication
+SYN-03,data/sample/synthetic/market=MY/part-00000.parquet,9aefcf3b1fb1364891e2a08f3d50c35eb391adf38984303fbbe9c435bea3af0e,99123,synthetic,not_applicable,synthetic,new in publication

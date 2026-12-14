@@ -1,0 +1,252 @@
+{
+  "status": "PASS",
+  "independent_statistical_checks": [
+    {
+      "check": "L1_zero_68_independent_BH",
+      "max_abs_error": 3.3068166260807885e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L1_paired_5_independent_BH",
+      "max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L1_paired_10_independent_BH",
+      "max_abs_error": 3.0531133177191805e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L1_POOLED_LGBM_RANK_REGRESSION_primary_independent",
+      "max_abs_error": 9.71445146547012e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L1_HISTORICAL_MEAN_EXCESS_RETURN_primary_independent",
+      "max_abs_error": 6.938893903907228e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L1_paired_independent_same_indexes",
+      "max_abs_error": 4.85722573273506e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L2_zero_68_independent_BH",
+      "max_abs_error": 3.3068166260807885e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L2_paired_5_independent_BH",
+      "max_abs_error": 3.469446951953614e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L2_paired_10_independent_BH",
+      "max_abs_error": 2.7755575615628914e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L2_POOLED_LGBM_RANK_REGRESSION_primary_independent",
+      "max_abs_error": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L2_HISTORICAL_MEAN_EXCESS_RETURN_primary_independent",
+      "max_abs_error": 5.551115123125783e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L2_paired_independent_same_indexes",
+      "max_abs_error": 9.71445146547012e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L3_zero_68_independent_BH",
+      "max_abs_error": 3.5713619561672516e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L3_paired_5_independent_BH",
+      "max_abs_error": 3.469446951953614e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L3_paired_10_independent_BH",
+      "max_abs_error": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L3_POOLED_LGBM_RANK_REGRESSION_primary_independent",
+      "max_abs_error": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L3_HISTORICAL_MEAN_EXCESS_RETURN_primary_independent",
+      "max_abs_error": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L3_paired_independent_same_indexes",
+      "max_abs_error": 4.85722573273506e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L4_zero_68_independent_BH",
+      "max_abs_error": 2.999987411267391e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L4_paired_5_independent_BH",
+      "max_abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L4_paired_10_independent_BH",
+      "max_abs_error": 4.440892098500626e-16,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L4_POOLED_LGBM_RANK_REGRESSION_primary_independent",
+      "max_abs_error": 8.326672684688674e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L4_HISTORICAL_MEAN_EXCESS_RETURN_primary_independent",
+      "max_abs_error": 7.499968528168477e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "check": "L4_paired_independent_same_indexes",
+      "max_abs_error": 9.367506770274758e-17,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  ],
+  "clean_process_files": [
+    {
+      "file": "bootstrap_block_length_sensitivity.csv",
+      "sha256_run1": "a7d7d7793fab342b660a060cbd31a1bfa369c8bb96061b3e9b021122d6a0e3f7",
+      "sha256_run2": "a7d7d7793fab342b660a060cbd31a1bfa369c8bb96061b3e9b021122d6a0e3f7",
+      "identical": true
+    },
+    {
+      "file": "paired_five_family_L1.csv",
+      "sha256_run1": "0c39d33fe7dba0cbe6dae86a9360822d7743097bfd5b6466ec3d323ba1bbe8b0",
+      "sha256_run2": "0c39d33fe7dba0cbe6dae86a9360822d7743097bfd5b6466ec3d323ba1bbe8b0",
+      "identical": true
+    },
+    {
+      "file": "paired_five_family_L2.csv",
+      "sha256_run1": "fc9b0b481af0c877b7c3844f6863fdd14cc76294dc55b93e9e3a1aa55387e725",
+      "sha256_run2": "fc9b0b481af0c877b7c3844f6863fdd14cc76294dc55b93e9e3a1aa55387e725",
+      "identical": true
+    },
+    {
+      "file": "paired_five_family_L3.csv",
+      "sha256_run1": "8184cdaaad6f16b92dd3b7412986f07ae29d331fa04875b367f5a2ea25ca5315",
+      "sha256_run2": "8184cdaaad6f16b92dd3b7412986f07ae29d331fa04875b367f5a2ea25ca5315",
+      "identical": true
+    },
+    {
+      "file": "paired_five_family_L4.csv",
+      "sha256_run1": "6eb1236b074767fa80b91c78fab4b14896b5fd8edb15c969e90dda8c15789b2d",
+      "sha256_run2": "6eb1236b074767fa80b91c78fab4b14896b5fd8edb15c969e90dda8c15789b2d",
+      "identical": true
+    },
+    {
+      "file": "paired_random_stream_schedule.csv",
+      "sha256_run1": "b37930bccacc0a6dc483f2696c25148a4ebe7394ae61100f7c16c359e33c6adb",
+      "sha256_run2": "b37930bccacc0a6dc483f2696c25148a4ebe7394ae61100f7c16c359e33c6adb",
+      "identical": true
+    },
+    {
+      "file": "paired_ten_cell_family_L1.csv",
+      "sha256_run1": "59dff7c294e89dc1f2b2f6cb54fc8e81d47d88d2e0c247f0a55616bd2af1abb5",
+      "sha256_run2": "59dff7c294e89dc1f2b2f6cb54fc8e81d47d88d2e0c247f0a55616bd2af1abb5",
+      "identical": true
+    },
+    {
+      "file": "paired_ten_cell_family_L2.csv",
+      "sha256_run1": "f467b53bca4c0c6e9688840fe91b028648e52ce497bfe49e848a0c6947df3b50",
+      "sha256_run2": "f467b53bca4c0c6e9688840fe91b028648e52ce497bfe49e848a0c6947df3b50",
+      "identical": true
+    },
+    {
+      "file": "paired_ten_cell_family_L3.csv",
+      "sha256_run1": "8de280a2ba1378c3715b8d3a0e21887dddfcaf7e4013d95a9d9013a8c23ae468",
+      "sha256_run2": "8de280a2ba1378c3715b8d3a0e21887dddfcaf7e4013d95a9d9013a8c23ae468",
+      "identical": true
+    },
+    {
+      "file": "paired_ten_cell_family_L4.csv",
+      "sha256_run1": "c26a0b4c8d07c2cd4a2408a06bd4ab75f2c843d15d93cb6af1f0f0f9063bb74c",
+      "sha256_run2": "c26a0b4c8d07c2cd4a2408a06bd4ab75f2c843d15d93cb6af1f0f0f9063bb74c",
+      "identical": true
+    },
+    {
+      "file": "rank_ic_serial_dependence.csv",
+      "sha256_run1": "600ad6b91050d0061cc09ce528a99534ec58065bc4b26290c61939982ce0f5e4",
+      "sha256_run2": "600ad6b91050d0061cc09ce528a99534ec58065bc4b26290c61939982ce0f5e4",
+      "identical": true
+    },
+    {
+      "file": "zero_family_L1.csv",
+      "sha256_run1": "4eca7514275920cb5af100e48d4763a4ab531ea8d4c2a1377eea26972fb50830",
+      "sha256_run2": "4eca7514275920cb5af100e48d4763a4ab531ea8d4c2a1377eea26972fb50830",
+      "identical": true
+    },
+    {
+      "file": "zero_family_L2.csv",
+      "sha256_run1": "70546308dc301c8934169fec6bc8e41c904c55df97567f750f83f669235a4bb8",
+      "sha256_run2": "70546308dc301c8934169fec6bc8e41c904c55df97567f750f83f669235a4bb8",
+      "identical": true
+    },
+    {
+      "file": "zero_family_L3.csv",
+      "sha256_run1": "d0ef5a7b3f0ca5871d43488b05121ceaa89677f3340df011cc97a57ade7a90a5",
+      "sha256_run2": "d0ef5a7b3f0ca5871d43488b05121ceaa89677f3340df011cc97a57ade7a90a5",
+      "identical": true
+    },
+    {
+      "file": "zero_family_L4.csv",
+      "sha256_run1": "0f4391b1d167560b1a828fa33ab75ca29c60e4473a2256174ea75f9bd9a9a5ca",
+      "sha256_run2": "0f4391b1d167560b1a828fa33ab75ca29c60e4473a2256174ea75f9bd9a9a5ca",
+      "identical": true
+    },
+    {
+      "file": "zero_random_stream_schedule.csv",
+      "sha256_run1": "2ee947ac97604c87da43513236441d711d6038847336dbae6ac32292dc58a604",
+      "sha256_run2": "2ee947ac97604c87da43513236441d711d6038847336dbae6ac32292dc58a604",
+      "identical": true
+    }
+  ],
+  "source_data_checks": 30,
+  "zero_tests_per_L": 68,
+  "paired_candidate_tests_per_L": 5,
+  "paired_cell_tests_per_L": 10,
+  "same_agent_disclosure": "Producer and second audit are separate code paths executed by Codex; no human or external reviewer certification is claimed."
+}
