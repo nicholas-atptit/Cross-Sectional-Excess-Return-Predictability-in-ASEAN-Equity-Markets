@@ -3,6 +3,13 @@ name: verify
 # Runs without licensed market data or credentials: the smoke test uses the
 # synthetic panel in data/sample/, and the inference reproduction reads the
 # published date-level metric table.
+#
+# actions/checkout is deliberately not used. This repository is stored with
+# SHA-256 object names, and checkout runs a plain `git init`, which creates a
+# SHA-1 repository that cannot fetch SHA-256 objects ("couldn't find remote
+# ref <sha>", observed in run 49371756433). The clone step below initialises
+# the repository with --object-format=sha256 instead. The repository is public,
+# so the clone is anonymous and no token is used.
 
 on:
   push:
@@ -16,23 +23,38 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      REPO_URL: https://github.com/${{ github.repository }}.git
     steps:
-      - uses: actions/checkout@v4
+      - name: Clone repository with SHA-256 object format
+        run: |
+          set -euo pipefail
+          git init --object-format=sha256 checkout
+          cd checkout
+          git remote add origin "$REPO_URL"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout FETCH_HEAD
+          git rev-parse --show-object-format
+          git rev-parse HEAD
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
       - name: Install verified dependencies
+        working-directory: checkout
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Validate artifact checksums
+        working-directory: checkout
         run: python scripts/verify_artifacts.py
 
       - name: Run test suite
+        working-directory: checkout
         run: python -m pytest tests -q
 
       - name: Reproduce reported inference
+        working-directory: checkout
         run: python scripts/reproduce_inference.py --verify

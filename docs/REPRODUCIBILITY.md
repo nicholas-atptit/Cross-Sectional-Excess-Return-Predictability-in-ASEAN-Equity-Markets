@@ -62,7 +62,10 @@ python scripts/make_figures.py --output outputs/figures
 
 Steps 0-2 need no licensed data and no credentials. They are also what the
 GitHub Actions workflow `.github/workflows/verify.yml` runs on every push to
-`main`.
+`main`. That workflow clones the repository with `git init
+--object-format=sha256` rather than `actions/checkout`, because this repository
+is stored with SHA-256 object names and `actions/checkout` initialises a SHA-1
+repository, which cannot fetch SHA-256 objects.
 
 Expected output of step 2:
 
